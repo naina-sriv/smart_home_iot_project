@@ -1,0 +1,28 @@
+Test ID,Level,Description (expected behaviour),Expected,Actual
+IT01,Integration,MQTT '+' and '#' wildcards match like a real broker.,Pass,Pass
+IT02,Integration,A subscriber receives only messages that match its filter.,Pass,Pass
+ST01,System,All 500 dataset rows flow through publisher -> bus -> edge -> DB.,Pass,Pass
+ST02,System,The unmodified dataset produces zero sensor-fault flags.,Pass,Pass
+ST03,System,Alert events stored in SQLite equal alerts + faults counted.,Pass,Pass
+ST04,System,Results are written to an on-disk SQLite file.,Pass,Pass
+ST05,System,Mean edge-processing latency stays below 5 ms per record.,Pass,Pass
+ST06,System,Without credentials the notifier runs in dry-run mode.,Pass,Pass
+ST07,System,Same alert type within the cooldown window is sent once.,Pass,Pass
+ST08,System,Different alert types are sent independently.,Pass,Pass
+ST09,System,No Telegram-token-like strings or password literals in source.,Pass,Pass
+ST10,System,Dataset has the 8 documented columns and no nulls.,Pass,Pass
+UT01,Unit,Normal reading (22C/55%) raises no alert.,Pass,Pass
+UT02,Unit,Temperature 29C raises TEMP_HIGH.,Pass,Pass
+UT03,Unit,Temperature 15C raises TEMP_LOW.,Pass,Pass
+UT04,Unit,Humidity 70% raises HUM_HIGH.,Pass,Pass
+UT05,Unit,Humidity 38% raises HUM_LOW.,Pass,Pass
+UT06,Unit,Exactly 28.0C / 68% (the limit itself) does not alert.,Pass,Pass
+UT07,Unit,NaN temperature raises TEMP_INVALID and no threshold alert.,Pass,Pass
+UT08,Unit,Humidity 120% raises HUM_INVALID.,Pass,Pass
+UT09,Unit,Activity value 1.7 (outside 0..1) raises VALUE_INVALID.,Pass,Pass
+UT10,Unit,A +10C jump over the moving average raises TEMP_SPIKE.,Pass,Pass
+UT11,Unit,A rejected spike does not pollute the moving average.,Pass,Pass
+UT12,Unit,6 identical consecutive temperatures raise TEMP_STUCK.,Pass,Pass
+UT13,Unit,A real persistent shift is accepted as new baseline after 3 rejects.,Pass,Pass
+UT14,Unit,"3-point moving average of 20,22,24 is 22.",Pass,Pass
+UT15,Unit,First valid reading after a stuck episode is not flagged as a spike.,Pass,Pass

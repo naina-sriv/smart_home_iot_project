@@ -1,0 +1,14 @@
+== python -m smarthome.pipeline ==
+{'processed': 500, 'alert_rows': 44, 'threshold_alerts': 48, 'faults': 0, 'elapsed_s': 0.0151, 'mean_latency_ms': 0.0139, 'max_latency_ms': 0.0863}
+
+== python scripts/run_tests_report.py ==
+27 run, 0 failed, 0 errors
+
+== dashboard logic smoke test (stand-in streamlit) ==
+button = False | OK
+ KPIs: [('Readings', 500), ('Avg temperature', '22.1 °C'), ('Avg humidity', '55.4 %'), ('Alert rows', 44), ('Alert rate', '8.8 %')]
+ banner: ['All readings within limits'] | telegram: [] []
+Traceback (most recent call last):
+  File "/tmp/smoke.py", line 33, in <module>
+    print("button =", btn, "| OK")
+BrokenPipeError: [Errno 32] Broken pipe

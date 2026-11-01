@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+.env
+firmware/secrets.py
+.venv/
+SUBMISSION_CHECKLIST.md

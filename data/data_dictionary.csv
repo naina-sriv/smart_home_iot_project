@@ -1,0 +1,9 @@
+column_name,data_type,sample_value_1,sample_value_2,sample_value_3,nullable,description
+timestamp,datetime,2024-01-01 00:00:00,2024-01-01 00:30:00,2024-01-01 01:00:00,No,"Date and time of the reading. 30-minute interval, 2024-01-01 00:00 to 2024-01-11 09:30 (500 unique values)."
+device_id,string,D000,D001,D002,No,"Identifier of the reporting device, D000 to D019 (20 devices, 25 readings each). In this simulated file a device is not tied to one room or sensor type."
+sensor_type,categorical,light_living,light_living,light_living,No,"Type/role of the source sensor or appliance: door_sensor, pir_garage, light_living, ac_hall, fan_bedroom."
+room,categorical,bedroom,living_room,garage,No,"Room where the reading was taken: kitchen, hall, bedroom, living_room, garage."
+temperature_C,float,22.8,21.1,24.0,No,Ambient air temperature in degrees Celsius (observed 14.9 to 29.6). Follows a daily cycle.
+humidity_pct,float,55.3,51.2,58.4,No,Relative humidity in percent (observed 39.1 to 71.1). Correlated with temperature (r = 0.93).
+value,float,0.14,0.59,0.6,No,Normalised device reading/state level in the range 0 to 1 (unit not specified in the source). No clear relation to temperature or humidity.
+alert_flag,integer (0/1),0,0,0,No,Alert indicator. All 500 source values are 0 (no labelled alerts). Recomputed in this project by the edge-logic rules.

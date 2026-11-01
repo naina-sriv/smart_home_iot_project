@@ -1,0 +1,78 @@
+{
+  "rows": 500,
+  "cols": 8,
+  "date_range": [
+    "2024-01-01 00:00:00",
+    "2024-01-11 09:30:00"
+  ],
+  "temp_hum_corr": 0.933,
+  "temp_stats": {
+    "count": 500.0,
+    "mean": 22.13,
+    "std": 3.74,
+    "min": 14.9,
+    "25%": 18.68,
+    "50%": 22.2,
+    "75%": 25.6,
+    "max": 29.6
+  },
+  "hum_stats": {
+    "count": 500.0,
+    "mean": 55.4,
+    "std": 8.73,
+    "min": 39.1,
+    "25%": 46.7,
+    "50%": 55.45,
+    "75%": 63.6,
+    "max": 71.1
+  },
+  "temp_peak_hour": 7,
+  "temp_low_hour": 19,
+  "alert_rows": 44,
+  "alert_rate_pct": 8.8,
+  "threshold_alerts": 48,
+  "faults_on_clean": 0,
+  "alerts_by_type": {
+    "HUM_HIGH": 26,
+    "TEMP_HIGH": 12,
+    "TEMP_LOW": 8,
+    "HUM_LOW": 2
+  },
+  "alerts_by_room": {
+    "bedroom": 11,
+    "kitchen": 11,
+    "living_room": 9,
+    "hall": 8,
+    "garage": 5
+  },
+  "mean_latency_ms": 0.0136,
+  "max_latency_ms": 0.2594,
+  "throughput_rec_per_s": 32894,
+  "fault_injection": {
+    "spike": {
+      "injected": 10,
+      "rule_detected": 10,
+      "iforest_detected": 10
+    },
+    "invalid_hum": {
+      "injected": 10,
+      "rule_detected": 10,
+      "iforest_detected": 10
+    },
+    "nan_temp": {
+      "injected": 10,
+      "rule_detected": 10,
+      "iforest_detected": 0
+    },
+    "stuck": {
+      "injected": 10,
+      "rule_detected": 10,
+      "iforest_detected": 0
+    }
+  },
+  "rule_recall_pct": 100.0,
+  "iforest_recall_pct": 50.0,
+  "false_fault_flags_untouched": 0,
+  "iforest_flagged_rows": 25,
+  "iforest_flags_outside_injection": 5
+}
